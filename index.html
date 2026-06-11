@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karina Lima | Strategic Communications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:       #FEFBF3;
+      --yellow:      #FBE9A4;
+      --yellow-mid:  #F0CD5A;
+      --yellow-dark: #9E7E1A;
+      --pink:        #FFD6E2;
+      --pink-mid:    #F2A5BC;
+      --pink-dark:   #A84B6A;
+      --brown:       #6B4A30;
+      --brown-mid:   #A0785A;
+      --brown-light: #D9C4AE;
+      --text:        #2E1E10;
+      --text-muted:  #8B6E58;
+      --border:      #EDE0CF;
+      --white:       #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* ── POLKA PATTERN ── */
+    .polka-bw {
+      background-image: radial-gradient(circle, #1a1a1a 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+    }
+    .polka-cream {
+      background-image: radial-gradient(circle, rgba(254,251,243,0.18) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(254,251,243,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.375rem;
+      font-weight: 400;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--brown); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 94vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 5rem 2.5rem 4rem;
+      gap: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-polka-strip {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 220px;
+      height: 100%;
+      opacity: 0.07;
+    }
+    .hero-left { position: relative; z-index: 1; max-width: 520px; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--pink);
+      color: var(--pink-dark);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1.75rem;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--brown);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-ctas { display: flex; gap: 0.875rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brown); color: var(--cream); }
+    .btn-outline { border: 1px solid var(--brown-light); color: var(--brown); background: transparent; }
+    .btn-outline:hover { background: var(--yellow); border-color: var(--yellow-mid); }
+
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+    }
+    .hero-photo-bg {
+      position: absolute;
+      inset: 16px -16px -16px 16px;
+      background: var(--yellow);
+      border-radius: 28px;
+    }
+    .hero-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--pink);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 1px solid var(--pink-mid);
+      overflow: hidden;
+    }
+    .hero-photo-polka {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 35%;
+      background-image: radial-gradient(circle, #1a1a1a 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+      opacity: 0.12;
+    }
+    .hero-photo-icon {
+      font-size: 3.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-photo-label {
+      font-size: 0.8125rem;
+      color: var(--pink-dark);
+      font-weight: 400;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: -1rem;
+      right: -1.5rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+      z-index: 2;
+    }
+    .hero-badge strong { display: block; font-size: 1.375rem; font-weight: 600; color: var(--text); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5.5rem 2.5rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.875rem;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 3rem;
+      letter-spacing: -0.01em;
+    }
+    .section-title em { font-style: italic; font-weight: 400; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img-shadow {
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      background: var(--yellow);
+      border-radius: 22px;
+    }
+    .about-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--brown-light);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #C9A882;
+    }
+    .about-img-polka {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 30%;
+      background-image: radial-gradient(circle, #1a1a1a 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+      opacity: 0.1;
+    }
+    .about-img-text {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: var(--brown);
+      font-size: 0.875rem;
+    }
+    .about-content { padding-top: 0.5rem; }
+    .about-content p { color: var(--text-muted); margin-bottom: 1.25rem; font-weight: 300; line-height: 1.8; }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+    .skill-tag {
+      font-size: 0.8rem;
+      font-weight: 400;
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .skill-yellow { background: var(--yellow); color: var(--yellow-dark); }
+    .skill-pink   { background: var(--pink);   color: var(--pink-dark);   }
+    .skill-brown  { background: var(--brown-light); color: var(--brown); }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--cream); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .project-card:hover { transform: translateY(-3px); }
+    .project-thumb {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb-polka {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, #1a1a1a 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      opacity: 0.07;
+    }
+    .project-thumb-icon { position: relative; z-index: 1; }
+    .project-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .project-cat {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .project-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+    .project-card p { font-size: 0.875rem; color: var(--text-muted); font-weight: 300; line-height: 1.65; }
+
+    /* ── RESUME ── */
+    #resume { background: var(--white); }
+    .resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+    .resume-col-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1.5px solid var(--yellow-mid);
+      color: var(--yellow-dark);
+    }
+    .resume-item { margin-bottom: 1.75rem; }
+    .ri-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .ri-top h4 { font-weight: 500; font-size: 0.9375rem; }
+    .ri-date { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; font-weight: 300; }
+    .ri-org { font-size: 0.875rem; color: var(--brown-mid); font-weight: 400; margin: 0.2rem 0 0.4rem; }
+    .ri-desc { font-size: 0.875rem; color: var(--text-muted); font-weight: 300; line-height: 1.65; }
+    .skills-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-chip {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.875rem;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    /* ── HOBBIES ── */
+    #hobbies { background: var(--yellow); }
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .hobby-card {
+      background: var(--white);
+      border: 1px solid rgba(107,74,48,0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .hobby-card:hover { transform: translateY(-3px); }
+    .hobby-card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+    .hobby-photo {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .hobby-photo-wide {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .hobby-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .hobby-body-wide { padding: 1.75rem 1.75rem; display: flex; flex-direction: column; justify-content: center; }
+    .hobby-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .hobby-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+    .hobby-card p { font-size: 0.875rem; color: var(--text-muted); font-weight: 300; line-height: 1.65; }
+    .hobby-faves { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.875rem; }
+    .hobby-fave {
+      background: var(--pink);
+      color: var(--pink-dark);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 400;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--brown);
+      background-image: radial-gradient(circle, rgba(254,251,243,0.14) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    #contact .section-eyebrow { color: var(--yellow-mid); }
+    #contact .eyebrow-dot { background: var(--yellow-mid); }
+    #contact .section-title { color: var(--cream); margin-bottom: 0.75rem; }
+    .contact-sub { color: rgba(254,251,243,0.6); max-width: 400px; margin-bottom: 3rem; font-weight: 300; }
+    .contact-form { max-width: 540px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0; }
+    .form-group label { font-size: 0.8rem; font-weight: 400; color: rgba(254,251,243,0.6); letter-spacing: 0.04em; }
+    .form-group input,
+    .form-group textarea {
+      background: rgba(254,251,243,0.08);
+      border: 1px solid rgba(254,251,243,0.2);
+      border-radius: 12px;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 300;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(254,251,243,0.3); }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--yellow-mid); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-mb { margin-bottom: 1rem; }
+    .contact-links {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 3rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(254,251,243,0.12);
+    }
+    .contact-link {
+      color: rgba(254,251,243,0.6);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--cream); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #3D2410;
+      padding: 1.5rem 2.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: rgba(254,251,243,0.3);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 620px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3rem; }
+      .hero-right { display: none; }
+      .about-grid, .resume-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hobbies-grid { grid-template-columns: 1fr; }
+      .hobby-card-wide { grid-column: auto; display: block; }
+      .hobby-photo-wide { min-height: 200px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Karina Lima</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-polka-strip polka-bw" aria-hidden="true"></div>
+    <div class="hero-left">
+      <span class="hero-tag">✦ Strategic Communications</span>
+      <h1>Communicating <em>clearly</em><br>in the moments<br>that matter.</h1>
+      <p class="hero-sub">Welcome to my page! I'm a senior at the University of Houston majoring in Strategic Communication, passionate about using storytelling to help organizations connect and respond with clarity.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo-frame">
+        <div class="hero-photo-bg"></div>
+        <div class="hero-photo" style="padding: 0; border: none;">
+          <img src="karina-hero.jpeg" alt="Karina Lima at Grand Central Terminal, New York" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 24px;" />
+        </div>
+        <div class="hero-badge" aria-label="3.94 GPA at University of Houston">
+          <strong>3.94</strong>
+          GPA · UH<br>Strategic Comms
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <div class="about-img-shadow" aria-hidden="true"></div>
+          <div class="about-img" style="padding: 0; border: none;">
+            <img src="travel-art.jpg" alt="Karina at a mirror ball art installation" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 20px;" />
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="section-eyebrow" style="color: var(--pink-dark);">
+            <span class="eyebrow-dot" style="background: var(--pink-mid);"></span>About Me
+          </div>
+          <h2 class="section-title" style="margin-bottom: 1.25rem;">Hello, I'm<br><em>Karina Lima.</em></h2>
+          <p>I'm an aspiring crisis communicator and senior at the University of Houston, majoring in Strategic Communication with a focus in Integrated Communication and minoring in Entrepreneurship.</p>
+          <p>Currently working as a Crisis Communications Specialist at The Response Group, I help organizations stay prepared and heard, from coordinating conference communications to producing digital content and supporting emergency response efforts.</p>
+          <p>I'm bilingual in English and Spanish, FEMA-certified, and actively pursuing Advanced PIO training to deepen my expertise in emergency coordination and media relations.</p>
+          <div class="skills-wrap">
+            <span class="skill-tag skill-pink">Crisis Communications</span>
+            <span class="skill-tag skill-yellow">Content Creation</span>
+            <span class="skill-tag skill-brown">Social Media Strategy</span>
+            <span class="skill-tag skill-pink">Media Monitoring</span>
+            <span class="skill-tag skill-yellow">Incident Response</span>
+            <span class="skill-tag skill-brown">Video Editing</span>
+            <span class="skill-tag skill-pink">Corporate Comms</span>
+            <span class="skill-tag skill-yellow">Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-eyebrow" style="color: var(--brown);">
+        <span class="eyebrow-dot" style="background: var(--brown-mid);"></span>Selected Work
+      </div>
+      <h2 class="section-title">Projects &amp; <em>campaigns</em></h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-thumb" style="background: var(--yellow);">
+            <div class="project-thumb-polka" aria-hidden="true"></div>
+            <span class="project-thumb-icon">👩‍💼</span>
+          </div>
+          <div class="project-body">
+            <p class="project-cat" style="color: var(--yellow-dark);">Event & Campaign</p>
+            <h3>Jetty User Group Conference</h3>
+            <p>Coordinated communication materials and designed event graphics for the Jetty User Group Conference, supporting project management and delivering polished visual assets end-to-end.</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb" style="background: var(--pink);">
+            <div class="project-thumb-polka" aria-hidden="true"></div>
+            <span class="project-thumb-icon">📋</span>
+          </div>
+          <div class="project-body">
+            <p class="project-cat" style="color: var(--pink-dark);">Content Production</p>
+            <h3>Digital Assets & Visual Content</h3>
+            <p>Produced high-quality written and visual content (graphics, presentations, and digital assets) across multiple communications initiatives at The Response Group.</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb" style="background: var(--yellow);">
+            <div class="project-thumb-polka" aria-hidden="true"></div>
+            <span class="project-thumb-icon">🏅</span>
+          </div>
+          <div class="project-body">
+            <p class="project-cat" style="color: var(--yellow-dark);">Certifications</p>
+            <h3>FEMA Emergency Communications</h3>
+            <p>Completed 6 FEMA Independent Study courses covering incident management, crisis communications, IPAWS, and social media in emergency management. Pursuing Advanced PIO certification.</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb" style="background: var(--brown-light);">
+            <div class="project-thumb-polka" aria-hidden="true"></div>
+            <span class="project-thumb-icon">💻</span>
+          </div>
+          <div class="project-body">
+            <p class="project-cat" style="color: var(--brown);">Professional Development</p>
+            <h3>PRSSA Membership</h3>
+            <p>Active member of the Public Relations Student Society of America at the University of Houston, building connections and staying current in the PR and communications industry.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="container">
+      <div class="section-eyebrow" style="color: var(--yellow-dark);">
+        <span class="eyebrow-dot" style="background: var(--yellow-mid);"></span>Resume
+      </div>
+      <h2 class="section-title">Experience &amp; <em>education</em></h2>
+      <div class="resume-grid">
+
+        <div>
+          <p class="resume-col-title">Experience</p>
+          <div class="resume-item">
+            <div class="ri-top">
+              <h4>Crisis Communications Specialist</h4>
+              <span class="ri-date">Jan 2026 – Present</span>
+            </div>
+            <p class="ri-org">The Response Group</p>
+            <p class="ri-desc">Coordinating communication materials and graphics for conferences, producing written and visual content, analyzing sound bites for media and leadership responses, and supporting crisis preparedness efforts.</p>
+          </div>
+          <div class="resume-item">
+            <div class="ri-top">
+              <h4>Marketing Intern</h4>
+              <span class="ri-date">Aug – Dec 2025</span>
+            </div>
+            <p class="ri-org">The Health Museum</p>
+            <p class="ri-desc">Created and scheduled social media content, monitored engagement, filmed and directed content, researched trends, and tracked analytics to report on campaign performance.</p>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom: 3rem;">
+            <p class="resume-col-title">Education</p>
+            <div class="resume-item">
+              <div class="ri-top">
+                <h4>BA Strategic Communication</h4>
+                <span class="ri-date">2025 – Present</span>
+              </div>
+              <p class="ri-org">University of Houston</p>
+              <p class="ri-desc">Integrated Communication focus · Entrepreneurship minor · 3.94 GPA · PRSSA member</p>
+            </div>
+            <div class="resume-item">
+              <div class="ri-top">
+                <h4>Associates in Business</h4>
+                <span class="ri-date">2022 – 2024</span>
+              </div>
+              <p class="ri-org">San Jacinto Community College</p>
+              <p class="ri-desc">3.75 GPA</p>
+            </div>
+          </div>
+
+          <p class="resume-col-title">Core Skills</p>
+          <div class="skills-chips">
+            <span class="skill-chip">Crisis Communications</span>
+            <span class="skill-chip">Content Creation</span>
+            <span class="skill-chip">Media Monitoring</span>
+            <span class="skill-chip">Video Editing</span>
+            <span class="skill-chip">Social Media Planning</span>
+            <span class="skill-chip">Incident Response</span>
+            <span class="skill-chip">Corporate Comms</span>
+            <span class="skill-chip">Analytics</span>
+            <span class="skill-chip">English & Spanish</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section id="hobbies">
+    <div class="container">
+      <div class="section-eyebrow" style="color: var(--brown);">
+        <span class="eyebrow-dot" style="background: var(--brown);"></span>Beyond Work
+      </div>
+      <h2 class="section-title">A little about <em>what I love</em></h2>
+      <div class="hobbies-grid">
+
+        <div class="hobby-card hobby-card-wide">
+          <img src="travel-paris.jpeg" alt="Karina picnicking at the Eiffel Tower in Paris during study abroad" class="hobby-photo-wide" />
+          <div class="hobby-body-wide">
+            <span class="hobby-tag" style="color: var(--brown);">Wanderlust</span>
+            <h4>Always chasing the next adventure</h4>
+            <p>From a study abroad picnic under the Eiffel Tower to weekends in New York City. I'm happiest when I'm somewhere new. My no. 1 bucket list item? Visiting all 7 continents.</p>
+            <div class="hobby-faves">
+              <span class="hobby-fave">Paris, France</span>
+              <span class="hobby-fave">New York City</span>
+              <span class="hobby-fave">7 continents goal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hobby-card">
+          <img src="book-love-hypothesis.webp" alt="The Love Hypothesis by Ali Hazelwood" class="hobby-photo" />
+          <div class="hobby-body">
+            <span class="hobby-tag" style="color: var(--pink-dark);">Bookworm</span>
+            <h4>Romance reader at heart</h4>
+            <p>I'll read any genre, but romance has my whole heart. Give me slow burns, fake dating, and a guaranteed happy ending every time.</p>
+            <div class="hobby-faves">
+              <span class="hobby-fave">The Love Hypothesis</span>
+              <span class="hobby-fave">The Seven Year Slip</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hobby-card">
+          <img src="travel-nyc.jpeg" alt="Karina at a NYC observation deck overlooking the skyline" class="hobby-photo" />
+          <div class="hobby-body">
+            <span class="hobby-tag" style="color: var(--brown);">City girl</span>
+            <h4>New York, New York</h4>
+            <p>The observation decks, Grand Central, the Brooklyn Bridge. NYC never gets old. A perfect weekend trip every single time.</p>
+            <div class="hobby-faves">
+              <span class="hobby-fave">Brooklyn Bridge</span>
+              <span class="hobby-fave">NYC skyline</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hobby-card hobby-card-wide" style="margin-top: 0;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; height: 100%;">
+            <img src="uh-shasta.jpeg" alt="Karina with Shasta the UH Cougar mascot" style="width:100%; height:100%; min-height:220px; object-fit:cover; object-position: center top; display:block;" />
+            <img src="uh-football.jpeg" alt="Karina at a UH football game" style="width:100%; height:100%; min-height:220px; object-fit:cover; object-position:center top; display:block;" />
+          </div>
+          <div class="hobby-body" style="padding: 1.5rem 1.75rem;">
+            <span class="hobby-tag" style="color: #9B1B30;">Go Coogs</span>
+            <h4 style="font-family: 'Cormorant Garamond', serif; font-weight:400; font-size:1.25rem; margin-bottom:0.5rem;">Proud UH Cougar</h4>
+            <p style="font-size:0.875rem; color:var(--text-muted); font-weight:300; line-height:1.65;">From cheering in the student section to meeting Shasta on the field. UH game days are everything. I also played tennis at UH, competing and representing the Cougars on the court.</p>
+            <div class="hobby-faves">
+              <span class="hobby-fave">UH Tennis</span>
+              <span class="hobby-fave">Game days</span>
+              <span class="hobby-fave">Shasta fan</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-eyebrow">
+        <span class="eyebrow-dot"></span>Contact
+      </div>
+      <h2 class="section-title">Let's work <em>together.</em></h2>
+      <p class="contact-sub">Have a project in mind, a story to tell, or just want to connect? I'd love to hear from you.</p>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group form-mb" style="margin-top: 1rem;">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="What's this about?" />
+        </div>
+        <div class="form-group" style="margin-bottom: 1.5rem; margin-top: 0;">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn" style="background: var(--yellow); color: var(--brown); width: 100%; text-align: center; font-family: inherit;">Send message</button>
+        <p id="form-status" style="margin-top: 0.75rem; font-size: 0.875rem; text-align: center; opacity: 0; transition: opacity 0.3s; color: var(--yellow-mid); font-weight: 300;"></p>
+      </form>
+      <div class="contact-links">
+        <a href="mailto:kyl85568@gmail.com" class="contact-link">kyl85568@gmail.com</a>
+        <a href="https://www.linkedin.com/in/karina-lima-28228720b" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="tel:8329545599" class="contact-link">832-954-5599</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Karina Lima · Strategic Communications</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.textContent = 'Thanks! I\'ll be in touch soon.';
+      status.style.opacity = '1';
+      e.target.reset();
+      setTimeout(() => { status.style.opacity = '0'; }, 4000);
+    }
+  </script>
+
+</body>
+</html>
